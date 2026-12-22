@@ -546,6 +546,19 @@ body.theme-silver footer p,
 body.theme-silver footer a { color: var(--text-secondary); }
 body.theme-silver footer a:hover { color: var(--primary); }
 body.theme-silver footer .footer-admin-link:hover { color: var(--primary); }
+body.theme-silver .barion-footer-strip {
+  border-top-color: rgba(40, 52, 78, 0.14);
+  border-bottom-color: rgba(40, 52, 78, 0.14);
+}
+body.theme-silver .barion-banner-for-dark {
+  display: none !important;
+}
+body.theme-silver .barion-banner-for-light {
+  display: block !important;
+}
+body.theme-silver .barion-legal-notice {
+  color: var(--text-secondary);
+}
 
 /* ---------- Süti sáv / modál ---------- */
 body.theme-silver .cookie-modal-card {

@@ -35,8 +35,8 @@
   <meta name="twitter:title" content="Adatkezelési Tájékoztató | HawkStone">
   <meta name="twitter:description" content="Adatkezelési tájékoztató és adatvédelmi nyilatkozat. HOVI-TECH Kft. – HawkStone.">
   <meta name="twitter:image" content="https://hawkstone.hu/pictures/share.png">
-  <link rel="stylesheet" href="style.css?v=20261112_c102">
-  <link rel="stylesheet" href="silver.css?v=20261106_c94">
+  <link rel="stylesheet" href="style.css?v=20261222_c106">
+  <link rel="stylesheet" href="silver.css?v=20261222_c106">
 </head>
 <body class="theme-silver">
 
@@ -90,11 +90,11 @@
         </div>
 
         <div style="margin-bottom: 15px;">
-          <h4 style="font-size: 15px; color: var(--primary); margin-bottom: 6px;">VÁSÁRLÓI ADATOK</h4>
+          <h4 style="font-size: 15px; color: var(--primary); margin-bottom: 6px;">VÁSÁRLÓI ÉS SZÁMLÁZÁSI ADATOK</h4>
           <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
-            Amibe beletartozik minden adat, ami a termékek és szolgáltatások vásárlásával kapcsolatos, mint például a vásárló neve, szállítási és számlázási címe, e-mail címe, telefonszáma, vásárolt termék adatai.<br>
-            Ezeket az adatokat a rendelések sikeres teljesítése érdekében dolgozzuk fel, és hogy jogilag megfelelő feljegyzéseink legyenek a vásárlásokról.<br>
-            <em>Az adatok tárolásának jogalapja a rendeléssel létrejövő szerződés teljesítése a vásárló és a Hovi-Tech Kft között.</em>
+            Ide tartozik minden adat, ami a digitális belépőjegyek és bérletek vásárlásával, valamint az időpontfoglalással kapcsolatos: a vásárló neve, számlázási neve és címe (céges vásárlás esetén adószáma), e-mail címe, telefonszáma, opcionálisan sportmászó vizsga / partneriskolai jogosultság adatai, valamint a megvásárolt jegy/bérlet és tranzakció adatai.<br>
+            Ezeket az adatokat a megrendelések teljesítése, a beléptető QR-kód kiállítása és a számviteli jogszabályoknak megfelelő elektronikus számlázás érdekében kezeljük.<br>
+            <em>Az adatkezelés jogalapja a szerződés teljesítése (GDPR 6. cikk (1) b) pont), a számlázási adatok tekintetében pedig jogi kötelezettség teljesítése (GDPR 6. cikk (1) c) pont, az Áfa tv. és a Számviteli tv. alapján).</em>
           </p>
         </div>
 
@@ -138,7 +138,7 @@
           Továbbá bizonyos adatokat automatikusan kerülnek gyűjtésre az oldal használata során, például ú.n. “cookie”-kkal és hasonló technológiákkal. Ezek csak a felhasználó hozzájárulásának megadása után lépnek működésbe. Bővebb információért kérjük nézze meg a Cookie Nyilatkozatunkat.
         </p>
         <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
-          Bizonyos adatokat külső partnerektől fogadunk, mint például analitikai szolgáltatóktól, mint a Google (EU-n kívüli partner), hirdetési hálózatoktól, mint a Facebook™ (EU-n kívüli partner), illetve fizetési lehetőséget biztosító partnerek, mint a PayPal (EU-n kívüli partner) és a Barion.
+          Bizonyos tranzakciós és visszaigazoló adatokat a fizetési szolgáltatást nyújtó partnerünktől, a <strong>Barion Payment Zrt.</strong>-től fogadunk (pl. a fizetés sikeres vagy sikertelen státusza és tranzakció-azonosítója), továbbá hozzájárulás esetén analitikai és marketing partnerektől.
         </p>
       </section>
 
@@ -148,13 +148,13 @@
           A Hovi-Tech Kft számára rendkívül fontos a felhasználók adatainak védelme, és a hatályos szabályozásnak való megfelelés. Ezért az oldalon végzett adatvédelmi hatásvizsgálat után listát készítettünk a gyűjtött adatokról, azoknak a szükségességéről és jogalapjáról, és törvényi megfelelőségéről.
         </p>
         <ul style="color: var(--text-secondary); font-size: 14px; padding-left: 20px; line-height: 1.6; margin-bottom: 10px;">
-          <li style="margin-bottom: 6px;">Az űrlapokon megadott és oldalon keletkező adatok védelme érdekében SSL minősítést alkalmazunk a teljes weboldalon (Let's Encrypt Authority X3 certifikáció).</li>
-          <li style="margin-bottom: 6px;">Az oldal támadás elleni védelme érdekében prémium biztonsági szoftvert (iThemes Security Pro) alkalmazunk, hogy ú.n. "brute force" és vírusos támadások ellen védjük a tárolt adatokat.</li>
-          <li style="margin-bottom: 6px;">Az oldal adatbázisaiban a vásárlási és felhasználói adatok titkosított formában (pszeudonimizált módon) vannak tárolva, így nem olvashatóak külső fél számára.</li>
-          <li style="margin-bottom: 6px;">Jelen adatvédelmi nyilatkozatban űrlapokon keresztül biztosítjuk a felhasználók számára a személyes adataik kezeléséről információ igénylését, a személyes adataik módosítását vagy törlését.</li>
+          <li style="margin-bottom: 6px;">Az űrlapokon megadott és az oldalon keletkező adatok védelme érdekében modern HTTPS / TLS titkosítást alkalmazunk a teljes weboldalon.</li>
+          <li style="margin-bottom: 6px;">A felhasználói jelszavakat kizárólag egyirányú kriptográfiai hash (bcrypt) formában tároljuk, a nyílt szövegű jelszavakhoz sem az üzemeltető, sem külső fél nem férhet hozzá.</li>
+          <li style="margin-bottom: 6px;">A bankkártyás fizetés során a bankkártyaadatokat kizárólag a PCI DSS tanúsítvánnyal rendelkező Barion Payment Zrt. kezeli; azok a Hovi-Tech Kft. szervereire nem jutnak el.</li>
+          <li style="margin-bottom: 6px;">Biztosítjuk a felhasználók számára a személyes adataik kezeléséről szóló tájékoztatás igénylését, valamint adataik módosítását vagy törlését.</li>
         </ul>
         <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
-          Időnként az üzleti tevékenységünk érdekében szükségszerű szolgáltató partnereink számára adatokat biztosítani (például tárhelyszolgáltató, futárcég, hírlevélküldő szoftver). Ilyen esetben mindig úgy választunk, hogy a GDPR rendelet elvárásainak megfeleljenek, és USA bázisú partner esetében az EU-US Privacy Shield adatvédelmi kezdeményezésben részt vegyenek, valamint adatkezelési szerződést iratunk velük alá, biztosítva az adatok felelős kezelését.
+          Az üzleti tevékenységünk és jogszabályi kötelezettségeink teljesítése érdekében kizárólag olyan szolgáltató partnereket (pl. tárhelyszolgáltató, fizetési szolgáltató, elektronikus számlázó rendszer) veszünk igénybe, amelyek maradéktalanul megfelelnek a GDPR előírásainak, EGT-n kívüli adatátvitel esetén pedig az Európai Bizottság megfelelőségi határozatán (pl. EU–US Data Privacy Framework) vagy az általános szerződési feltételeken (SCC) alapuló garanciákat alkalmazzák.
         </p>
       </section>
 
@@ -173,27 +173,44 @@
       </section>
 
       <section style="margin-bottom: 25px;">
-        <h3 style="font-size: 18px; color: #ffffff; margin-bottom: 12px;">6. MEGJEGYZÉS A SZEMÉLYES ADATOKRA VONATKOZÓAN</h3>
-        <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 8px;">
-          Időnként szükségszerű bizonyos személyes adatokat megosztani bizonyos partnereinkkel a normál üzletmenet fenntartása érdekében:
+        <h3 style="font-size: 18px; color: #ffffff; margin-bottom: 12px;">6. ADATTOVÁBBÍTÁS, ADATFELDOLGOZÓK ÉS FIZETÉSI SZOLGÁLTATÓ</h3>
+        <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 12px;">
+          A szolgáltatás működtetése és jogszabályi kötelezettségeink teljesítése érdekében az alábbi adatfeldolgozókkal, illetve önálló adatkezelő partnerekkel működünk együtt:
         </p>
-        <ul style="color: var(--text-secondary); font-size: 14px; padding-left: 20px; line-height: 1.6; margin-bottom: 12px;">
-          <li>IT szolgáltatók, és a számítástechnikai rendszereken hibaelhárítást és karbantartást végző szolgáltatók</li>
-          <li>Szakértői partnerek, mint ügyvédek, könyvelők, bankárok, biztosítók</li>
-          <li>Kormányzati szervek, amik a tevékenységünkről kérnek beszámolást</li>
-          <li>Fizetési szolgáltatók, akik biztonságosan kezelik a bankkártyaadatokat</li>
-          <li>Futárszolgálatok, akik teljesítik a bejövő rendeléseket a megadott szállítási címre</li>
-        </ul>
+
+        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); padding: 15px; border-radius: var(--radius); margin-bottom: 14px; font-size: 14px; color: var(--text-secondary); line-height: 1.65;">
+          <h4 style="font-size: 15px; color: var(--primary); margin-bottom: 8px;">a) Online fizetés és csalásmegelőzés – Barion Payment Zrt. (önálló adatkezelő)</h4>
+          <p style="margin-bottom: 6px;"><strong>Szolgáltató adatai:</strong> Barion Payment Zrt. (székhely: 1117 Budapest, Infopark sétány 1., cégjegyzékszám: 01-10-048552, adószám: 25353192-2-43, MNB engedélyszám: H-EN-I-1064/2013).</p>
+          <p style="margin-bottom: 6px;"><strong>Továbbított adatok köre fizetéskor:</strong> vásárló neve, e-mail címe, számlázási adatai, a tranzakció egyedi azonosítója, összege, pénzneme, dátuma és a megvásárolt belépőjegy/bérlet megnevezése. A fizetés során megadott bankkártyaadatok közvetlenül a Barion titkosított felületére kerülnek, azok a Hovi-Tech Kft.-hez nem jutnak el.</p>
+          <p style="margin-bottom: 6px;"><strong>Az adattovábbítás célja és jogalapja:</strong> az online bankkártyás fizetési tranzakció lebonyolítása, visszaigazolása és az esetleges visszatérítések teljesítése (GDPR 6. cikk (1) b) pont – szerződés teljesítése), valamint a pénzügyi visszaélések megelőzése (fraud-monitoring).</p>
+          <p style="margin-bottom: 6px;"><strong>Barion Pixel:</strong> A weboldalon a bankkártyás visszaélések megelőzése érdekében a Barion Pixel alapfunkciója működik (jogalap: a fizetési szolgáltató és az adatkezelő jogos érdeke a csalásmegelőzésre – GDPR 6. cikk (1) f) pont), amely a látogató böngészőjének és munkamenetének technikai paramétereit vizsgálja. Külön süti-hozzájárulás (GDPR 6. cikk (1) a) pont) esetén a Barion Pixel marketing és analitikai célokra is gyűjthet adatokat.</p>
+          <p style="margin-bottom: 0;">További információk a Barion adatkezeléséről: <a href="https://www.barion.com/hu/adatvedelmi-tajekoztato/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline;">https://www.barion.com/hu/adatvedelmi-tajekoztato/</a></p>
+        </div>
+
+        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); padding: 15px; border-radius: var(--radius); margin-bottom: 14px; font-size: 14px; color: var(--text-secondary); line-height: 1.65;">
+          <h4 style="font-size: 15px; color: var(--primary); margin-bottom: 8px;">b) Elektronikus számlázás – KBOSS.hu Kft. / Számlázz.hu (adatfeldolgozó)</h4>
+          <p style="margin-bottom: 6px;"><strong>Adatfeldolgozó adatai:</strong> KBOSS.hu Kereskedelmi és Szolgáltató Kft. (székhely: 1031 Budapest, Záhony utca 7., cégjegyzékszám: 01-09-303201, adószám: 13421739-2-41).</p>
+          <p style="margin-bottom: 6px;"><strong>Továbbított adatok köre:</strong> számlázási név, számlázási cím (irányítószám, település, utca/házszám), céges vásárlás esetén adószám, vásárló e-mail címe, vásárolt tételek megnevezése, mennyisége, ára és a fizetés módja.</p>
+          <p style="margin-bottom: 0;"><strong>Cél és jogalap:</strong> elektronikus számla (valamint elállás esetén sztornó vagy helyesbítő számla) automatikus kiállítása és a jogszabályban előírt NAV Online Számla adatszolgáltatás teljesítése (GDPR 6. cikk (1) c) pont – jogi kötelezettség).</p>
+        </div>
+
+        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); padding: 15px; border-radius: var(--radius); margin-bottom: 14px; font-size: 14px; color: var(--text-secondary); line-height: 1.65;">
+          <h4 style="font-size: 15px; color: var(--primary); margin-bottom: 8px;">c) Tárhely-, felhő- és e-mail infrastruktúra (adatfeldolgozók)</h4>
+          <ul style="padding-left: 18px; margin-bottom: 0;">
+            <li><strong>3 IN 1 HOSTING Bt.</strong> (2310 Szigetszentmiklós, Brassó u. 4/A) – domain és levelezőszerver (SMTP) szolgáltatás.</li>
+            <li><strong>Vercel Inc.</strong> (340 S Lemon Ave #4133 Walnut, CA 91789, USA) és <strong>Turso / ChiselStrike Inc.</strong> (EU-régiós felhőadatbázis) – webalkalmazás futtatása és adatbázis-tárhely.</li>
+            <li>Könyvelési és jogi partnerek, illetve jogszabályi kötelezettség alapján illetékes hatóságok (pl. NAV).</li>
+          </ul>
+        </div>
 
         <h4 style="font-size: 15px; color: var(--primary); margin-bottom: 6px;">Nemzetközi adattranszferek</h4>
         <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 12px;">
-          A felhasználók adatait időnként az üzletmenet fenntartása érdekében szükségszerű megosztanunk az Európai Gazdasági Térségen (EGT) kívül szolgáltató partnerekkel.<br>
-          Bármikor, amikor a személyes adatok az EGT-n kívülre kerülnek, megtesszük a szükséges lépéseket az adatok biztonságos kezelésének érdekében (pl. az Európai Bizottság által adatbiztonsági szempontból megfelelőnek tartott országok, illetve Privacy Shield kezdeményezésben részt vevő USA bázisú szolgáltatások használata).
+          Amennyiben technikai infrastruktúra-partner igénybevétele során személyes adat az Európai Gazdasági Térségen (EGT) kívülre kerül, az adattovábbítás kizárólag a GDPR V. fejezetében előírt garanciák mellett (az Európai Bizottság EU–US Data Privacy Framework megfelelőségi határozata, illetve az Európai Bizottság által elfogadott általános adatvédelmi kikötések – SCC) történik.
         </p>
 
         <h4 style="font-size: 15px; color: var(--primary); margin-bottom: 6px;">Külső oldalakra vezető linkek</h4>
         <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
-          Ez az oldal időnként tartalmaz külső oldalakra vezető linkeket, vagy az oldalba beágyazva találhatóak kódrészletek, amik külső szolgáltatások működését biztosítják. Bár mindent megteszünk a partnerek megfelelő átvizsgálása érdekében, nincs irányításunk az ő adatvédelmi elveik felett.
+          Ez az oldal tartalmazhat külső oldalakra (pl. a Barion biztonságos fizetési felületére) vezető hivatkozásokat. Ezen külső szolgáltatók saját adatkezelési tájékoztatójuk szerint járnak el.
         </p>
       </section>
 
@@ -294,6 +311,13 @@
         <a href="aszf.html" class="footer-link">ÁSZF</a> | 
         <a href="withdrawal.html" class="footer-link">Elállás a szerződéstől</a>
       </p>
+      <div class="barion-footer-strip">
+        <a href="https://www.barion.com/hu/" target="_blank" rel="noopener noreferrer" class="barion-banner-link" aria-label="Barion online fizetési tájékoztató">
+          <img src="pictures/logos/barion-smart-banner-dark.svg" alt="Barion Smart Payment – Visa, Mastercard, Apple Pay, Google Pay" width="310" height="59" class="barion-banner-img barion-banner-for-dark" loading="lazy">
+          <img src="pictures/logos/barion-smart-banner-light.svg" alt="Barion Smart Payment – Visa, Mastercard, Apple Pay, Google Pay" width="310" height="59" class="barion-banner-img barion-banner-for-light" loading="lazy">
+        </a>
+        <p class="barion-legal-notice">Az online bankkártyás és egyéb fizetési módok a Barion rendszerén keresztül valósulnak meg. A bankkártya, illetve egyéb fizetéssel kapcsolatos adatok a kereskedőhöz nem jutnak el. A szolgáltatást nyújtó Barion Payment Zrt. a Magyar Nemzeti Bank felügyelete alatt álló intézmény, engedélyének száma: H-EN-I-1064/2013.</p>
+      </div>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom: 8px;">Minden jog fenntartva. Biztonságos mászást kívánunk!</p>
       <p style="font-size:12px; margin-bottom: 0;">design by: <a href="https://rekalaca-webdesign.hu" target="_blank" class="footer-gold-link">rekalaca-webdesign</a></p>
     </div>

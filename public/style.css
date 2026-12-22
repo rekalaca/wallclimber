@@ -1240,6 +1240,49 @@ footer p {
   color: var(--primary);
 }
 
+/* Barion Smart Payment Banner & Mandatory Legal Strip */
+.barion-footer-strip {
+  margin: 16px auto 14px auto;
+  padding: 14px 12px;
+  max-width: 760px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.barion-banner-link {
+  display: inline-block;
+  padding: 8px;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.barion-banner-img {
+  display: block;
+  width: 310px;
+  max-width: 100%;
+  height: auto;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.barion-banner-for-light {
+  display: none !important;
+}
+
+.barion-banner-for-dark {
+  display: block !important;
+}
+
+.barion-legal-notice {
+  margin: 4px auto 0 auto !important;
+  max-width: 700px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
 .password-hint {
   display: block;
   font-size: 12px;

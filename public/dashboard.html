@@ -32,7 +32,7 @@
   <meta name="twitter:title" content="Profilom | HawkStone">
   <meta name="twitter:description" content="Személyes profil és jegykezelés.">
   <meta name="twitter:image" content="https://hawkstone.hu/pictures/share.png">
-  <link rel="stylesheet" href="style.css?v=20261112_c102">
+  <link rel="stylesheet" href="style.css?v=20261222_c106">
     <!-- Barion Pixel -->
     <script>
       window["bp"] = window["bp"] || function () {
@@ -441,14 +441,19 @@
                 <div class="form-group" style="margin-bottom: 0; display: flex; align-items: flex-start; gap: 10px;">
                   <input type="checkbox" id="immediate-commencement" required style="margin-top: 3px; width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;">
                   <label for="immediate-commencement" style="font-size: 12px; line-height: 1.5; color: var(--text-secondary); cursor: pointer; user-select: none;">
-                    Kifejezetten kérem a szolgáltatás teljesítésének megkezdését a 14 napos elállási határidő lejárta előtt, és tudomásul veszem, hogy a szolgáltatás azonnali megkezdésével arányos díjfizetési kötelezettségem keletkezik az elállási jog gyakorlása (szerződés felmondása) esetén (melynek részletes szabályait az <a href="withdrawal.html" target="_blank" style="color: var(--primary); text-decoration: underline; font-weight: 600;">Elállás a szerződéstől</a> oldalon és az ÁSZF-ben megismertem), illetve napijegy esetén a szolgáltatás teljes körű igénybevételével (a QR-kód beolvasásával és a terembe történő belépéssel) az elállási jogom teljesen elvész. *
+                    Megismertem és elfogadom az <a href="aszf.html" target="_blank" style="color: var(--primary); text-decoration: underline; font-weight: 600;">Általános Szerződési Feltételeket (ÁSZF)</a> és az <a href="adatvedelem.html" target="_blank" style="color: var(--primary); text-decoration: underline; font-weight: 600;">Adatkezelési Tájékoztatót</a>. Kifejezetten kérem a szolgáltatás teljesítésének megkezdését a 14 napos elállási határidő lejárta előtt, és tudomásul veszem, hogy a szolgáltatás azonnali megkezdésével arányos díjfizetési kötelezettségem keletkezik az elállási jog gyakorlása (szerződés felmondása) esetén (melynek részletes szabályait az <a href="withdrawal.html" target="_blank" style="color: var(--primary); text-decoration: underline; font-weight: 600;">Elállás a szerződéstől</a> oldalon és az ÁSZF-ben megismertem), illetve napijegy esetén a szolgáltatás teljes körű igénybevételével (a QR-kód beolvasásával és a terembe történő belépéssel) az elállási jogom teljesen elvész. *
                   </label>
                 </div>
               </div>
 
-              <div style="display: flex; gap: 12px; justify-content: flex-end; align-items: center; flex-wrap: wrap;">
-                <button type="button" class="btn btn-secondary" onclick="closeBillingModal()" style="padding: 12px 22px;">Mégse</button>
-                <button type="submit" id="billing-submit-btn" class="btn btn-primary" style="font-weight: 700; padding: 12px 30px; font-size: 15px;">💳 Fizetés indítása (Barion)</button>
+              <div style="display: flex; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <a href="https://www.barion.com/hu/" target="_blank" rel="noopener noreferrer" class="barion-banner-link" aria-label="Barion biztonságos online fizetés" style="padding: 8px 0;">
+                  <img src="pictures/logos/barion-smart-banner-dark.svg" alt="Barion Smart Payment – Visa, Mastercard, Apple Pay, Google Pay" width="270" height="51" class="barion-banner-img" style="width: 270px;">
+                </a>
+                <div style="display: flex; gap: 12px; justify-content: flex-end; align-items: center; flex-wrap: wrap; margin-left: auto;">
+                  <button type="button" class="btn btn-secondary" onclick="closeBillingModal()" style="padding: 12px 22px;">Mégse</button>
+                  <button type="submit" id="billing-submit-btn" class="btn btn-primary" style="font-weight: 700; padding: 12px 30px; font-size: 15px;">💳 Fizetés indítása (Barion)</button>
+                </div>
               </div>
             </div>
           </form>
@@ -707,6 +712,13 @@
         <a href="aszf.html" class="footer-link">ÁSZF</a> | 
         <a href="withdrawal.html" class="footer-link">Elállás a szerződéstől</a>
       </p>
+      <div class="barion-footer-strip">
+        <a href="https://www.barion.com/hu/" target="_blank" rel="noopener noreferrer" class="barion-banner-link" aria-label="Barion online fizetési tájékoztató">
+          <img src="pictures/logos/barion-smart-banner-dark.svg" alt="Barion Smart Payment – Visa, Mastercard, Apple Pay, Google Pay" width="310" height="59" class="barion-banner-img barion-banner-for-dark" loading="lazy">
+          <img src="pictures/logos/barion-smart-banner-light.svg" alt="Barion Smart Payment – Visa, Mastercard, Apple Pay, Google Pay" width="310" height="59" class="barion-banner-img barion-banner-for-light" loading="lazy">
+        </a>
+        <p class="barion-legal-notice">Az online bankkártyás és egyéb fizetési módok a Barion rendszerén keresztül valósulnak meg. A bankkártya, illetve egyéb fizetéssel kapcsolatos adatok a kereskedőhöz nem jutnak el. A szolgáltatást nyújtó Barion Payment Zrt. a Magyar Nemzeti Bank felügyelete alatt álló intézmény, engedélyének száma: H-EN-I-1064/2013.</p>
+      </div>
       <p style="font-size:12px; margin-bottom: 0;">design by: <a href="https://rekalaca-webdesign.hu" target="_blank" class="footer-gold-link">rekalaca-webdesign</a></p>
     </div>
   </footer>
