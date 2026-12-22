@@ -38,11 +38,15 @@ function formatBarionErrorMessage(errors) {
   const title = first.Title || 'Barion hiba';
   const desc = first.Description || '';
 
-  if (code === 'ShopIsInDraftState') {
-    return 'A Barion elfogadóhely (bolt) még "Piszkozat" (Draft) státuszban van a Barion fiókban. Nyisd meg a test.barion.com tárcádat, és véglegesítsd / hagyd jóvá a teszt boltot!';
+  if (code === 'ShopIsInDraftState' || code === 'ShopIsClosed') {
+    return BARION_ENV_CLEAN === 'production'
+      ? 'A Barion online elfogadóhely jelenleg még jóváhagyás alatt áll. Kérjük, próbáld újra hamarosan!'
+      : 'A Barion teszt elfogadóhely (bolt) még "Piszkozat" (Draft) státuszban van a test.barion.com fiókban.';
   }
   if (code === 'AuthenticationFailed' || title.includes('User authentication failed')) {
-    return 'Barion Sandbox hitelesítési hiba (User authentication failed): A .env fájlban megadott BARION_POS_KEY vagy BARION_PAYEE_EMAIL az éles (barion.com) fiókhoz tartozik, nem a teszt (https://test.barion.com) homokozóhoz! Kérjük, lépj be a https://test.barion.com oldalra, és az ottani teszt bolt POSKey kulcsát írd be a .env-be!';
+    return BARION_ENV_CLEAN === 'production'
+      ? 'Barion hitelesítési hiba (POSKey): Kérjük, ellenőrizd a szerver beállításokban, hogy a Titkos azonosító (POSKey) szerepel-e (nem a Nyilvános azonosító), és a bolt jóváhagyott-e!'
+      : 'Barion Sandbox hitelesítési hiba: A BARION_POS_KEY nem egyezik a test.barion.com teszt bolt POSKey kulcsával!';
   }
   return desc ? `${title} (${desc})` : title;
 }
