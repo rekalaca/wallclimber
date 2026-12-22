@@ -12,10 +12,16 @@ require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = process.env.JWT_SECRET || 'hawkstone-secret-key-2026-super-secure';
 
-// Barion configuration (strip any inline # comments or trailing whitespace from .env)
+// Helper to strip any inline # comments or trailing whitespace from .env values
 const cleanEnvValue = (val) => (val ? String(val).split('#')[0].trim() : '');
+
+const JWT_SECRET = cleanEnvValue(process.env.JWT_SECRET) || (() => {
+  console.warn('[SECURITY] JWT_SECRET nincs beállítva a környezeti változókban! Éles környezetben állíts be egyedi JWT_SECRET értéket!');
+  return process.env.DATABASE_AUTH_TOKEN
+    ? require('crypto').createHmac('sha256', 'hawkstone-jwt-fallback').update(process.env.DATABASE_AUTH_TOKEN).digest('hex')
+    : require('crypto').randomBytes(32).toString('hex');
+})();
 const BARION_POS_KEY = cleanEnvValue(process.env.BARION_POS_KEY);
 const BARION_PAYEE_EMAIL = cleanEnvValue(process.env.BARION_PAYEE_EMAIL);
 const BARION_ENV_CLEAN = cleanEnvValue(process.env.BARION_ENVIRONMENT).toLowerCase();
@@ -668,29 +674,18 @@ async function initDB() {
     }
   }
 
-  // Seed default users
+  // Seed initial admin user on empty local DB only (without hardcoded passwords in source)
   const usersCount = await dbGet('SELECT COUNT(*) as count FROM users');
   if (usersCount.count === 0) {
-    const adminHash = await bcrypt.hash('HaW%s69T?', 10);
-    const staffHash = await bcrypt.hash('staffhawk', 10);
-    const zoldHash = await bcrypt.hash('zoldhawk', 10);
-    const pirosHash = await bcrypt.hash('piroshawk', 10);
-
-    await dbRun("INSERT INTO users (name, email, phone, password_hash, license_number, card_type, role, is_verified) VALUES ('Admin Főnök', 'admin@hawkstone.hu', '06201112222', ?, 'SMV-00001', 'ZÖLD', 'ADMIN', 1)", [adminHash]);
-    await dbRun("INSERT INTO users (name, email, phone, password_hash, license_number, card_type, role, is_verified) VALUES ('Mászómester Staff', 'staff@hawkstone.hu', '06301112222', ?, 'SMV-00002', 'ZÖLD', 'STAFF', 1)", [staffHash]);
-    await dbRun("INSERT INTO users (name, email, phone, password_hash, license_number, card_type, role, is_verified) VALUES ('Kovács Péter (Zöld)', 'zold@hawkstone.hu', '06703334444', ?, 'SMV-99887', 'ZÖLD', 'USER', 1)", [zoldHash]);
-    await dbRun("INSERT INTO users (name, email, phone, password_hash, license_number, card_type, role, is_verified) VALUES ('Szabó Anna (Piros)', 'piros@hawkstone.hu', '06704445555', ?, '', 'PIROS', 'USER', 1)", [pirosHash]);
-  }
-}
-
-// Ensure admin user password is updated to new credentials
-async function updateAdminCredentials() {
-  try {
-    const adminHash = await bcrypt.hash('HaW%s69T?', 10);
-    await dbRun("UPDATE users SET password_hash = ? WHERE email = 'admin@hawkstone.hu' OR role LIKE '%ADMIN%'", [adminHash]);
-    console.log('[DB MIGRATION] Updated admin password hash.');
-  } catch (e) {
-    console.error('[DB MIGRATION] Admin credentials update failed:', e.message);
+    const initialAdminPass = cleanEnvValue(process.env.INITIAL_ADMIN_PASSWORD) || generateTempPassword();
+    const adminHash = await bcrypt.hash(initialAdminPass, 10);
+    await dbRun(
+      "INSERT INTO users (name, email, phone, password_hash, license_number, card_type, role, is_verified) VALUES ('Admin', 'admin@hawkstone.hu', '+36201112222', ?, 'SMV-00001', 'ZÖLD', 'ADMIN', 1)",
+      [adminHash]
+    );
+    if (!process.env.INITIAL_ADMIN_PASSWORD) {
+      console.log(`[INIT DB] Kezdeti admin fiók létrehozva (admin@hawkstone.hu). Ideiglenes jelszó: ${initialAdminPass}`);
+    }
   }
 }
 
@@ -747,7 +742,7 @@ async function cleanupExpiredTempBookings() {
 // Bypassing database initializations and migrations on Vercel
 // since it runs in a serverless environment where DB schema is already migrated in the cloud
 if (!process.env.VERCEL) {
-  initDB().then(() => ensureCheckoutSchema()).then(() => updateAdminCredentials()).catch(console.error);
+  initDB().then(() => ensureCheckoutSchema()).catch(console.error);
   migratePhoneNumbers();
 } else {
   ensureCheckoutSchema().catch(() => {});
@@ -1242,16 +1237,6 @@ app.post('/api/auth/login', async (req, res) => {
     }
 
     const cleanEmail = (email || '').trim().toLowerCase();
-
-    // Admin credentials shortcut check (hsadmin, admin, or admin@hawkstone.hu with password HaW%s69T?)
-    if ((cleanEmail === 'hsadmin' || cleanEmail === 'admin' || cleanEmail === 'admin@hawkstone.hu') && password === 'HaW%s69T?') {
-      const adminUser = await dbGet("SELECT * FROM users WHERE email = 'admin@hawkstone.hu' OR role LIKE '%ADMIN%' LIMIT 1");
-      if (adminUser) {
-        const userPayload = { id: adminUser.id, email: adminUser.email, name: adminUser.name, role: adminUser.role, card_type: adminUser.card_type };
-        const token = jwt.sign(userPayload, JWT_SECRET, { expiresIn: '7d' });
-        return res.json({ token, user: userPayload, mustChangePassword: false });
-      }
-    }
 
     let user = await dbGet('SELECT * FROM users WHERE LOWER(TRIM(email)) = ?', [cleanEmail]);
     if (!user && (cleanEmail === 'hsadmin' || cleanEmail === 'admin')) {
@@ -2659,129 +2644,7 @@ const handleBarionCallback = async (req, res) => {
 app.post('/api/barion/callback', handleBarionCallback);
 app.get('/api/barion/callback', handleBarionCallback);
 
-// Barion Webhook IPN Callback
-// We must await the execution of processBarionPayment BEFORE sending the response.
-// If we return 200 OK immediately and do fire-and-forget processing, serverless environments (like Vercel)
-// will freeze execution, leading to truncated connections or 502/504 errors on Barion's end (CallbackFailed).
-app.post('/api/barion/callback', async (req, res) => {
-  const paymentId = (req.body && (req.body.PaymentId || req.body.paymentId)) || 
-                    (req.query && (req.query.PaymentId || req.query.paymentId));
-  if (!paymentId) {
-    console.warn('[BARION CALLBACK] Received callback without paymentId');
-    return res.status(400).send('Missing paymentId');
-  }
-
-  console.log('[BARION CALLBACK] Received IPN for payment:', paymentId, '— processing payment state.');
-
-  const protocol = req.headers['x-forwarded-proto'] || 'http';
-  const host = req.headers.host;
-  const domain = `${protocol}://${host}`;
-
-  try {
-    const result = await processBarionPayment(paymentId, domain);
-    if (result.alreadyProcessed) {
-      console.log(`[BARION CALLBACK] Payment ${paymentId} was already processed — no action needed.`);
-    } else if (result.success) {
-      console.log(`[BARION CALLBACK] Payment ${paymentId} successfully processed.`);
-    } else {
-      console.log(`[BARION CALLBACK] Payment ${paymentId} not succeeded — status: ${result.status}`);
-    }
-    // Respond with 200 OK after successful processing
-    res.status(200).send('OK');
-  } catch (err) {
-    console.error(`[BARION CALLBACK ERROR] Processing failed for payment ${paymentId}:`, err.message);
-    // Return 500 error so Barion knows it failed and will retry
-    res.status(500).send('Error processing callback: ' + err.message);
-  }
-});
-
 // ---------------- TICKETS ----------------
-// Purchase ticket simulation
-app.post('/api/tickets/purchase', authenticateToken, async (req, res) => {
-  try {
-    const { ticketType } = req.body;
-    const conf = getTicketConfig(ticketType);
-    if (!conf) {
-      return res.status(400).json({ error: 'Érvénytelen jegytípus!' });
-    }
-
-    // Partner discount eligibility and companion abuse check
-    if (conf.isPartner) {
-      const user = await dbGet('SELECT * FROM users WHERE id = ?', [req.user.id]);
-      if (!user || !user.school_role || user.school_role === 'NONE' || !user.school_name) {
-        return res.status(400).json({
-          error: 'A partneriskolai 20%-os kedvezmény igénybevételéhez kérjük, jelöld be a profilodban a partneriskoládat (Eötvös, Kossuth vagy Zrínyi)!'
-        });
-      }
-      if (conf.partnerRole && conf.partnerRole !== user.school_role) {
-        const expectedRoleName = conf.partnerRole === 'TEACHER' ? 'tanári' : 'diák';
-        return res.status(400).json({
-          error: `Ez a partnerjegy kizárólag a partneriskolák ${expectedRoleName} státuszú tagjai számára érhető el!`
-        });
-      }
-
-      // Duplikált párhuzamos korlátlan havi bérlet kiszűrése (különböző napijegyeket és alkalmakat előre megvehet)
-      if (conf.baseType === 'HAVI') {
-        const todayStr = new Date().toISOString().split('T')[0];
-        const existingMonthly = await dbGet(
-          "SELECT id, expires_date FROM tickets WHERE user_id = ? AND status = 'ACTIVE' AND expires_date >= ? AND ticket_type LIKE '%HAVI%PARTNER%'",
-          [req.user.id, todayStr]
-        );
-        if (existingMonthly) {
-          return res.status(400).json({
-            error: `Már rendelkezel aktív korlátlan havi partnerbérlettel (érvényes: ${existingMonthly.expires_date}-ig)! Párhuzamosan futó második havi bérlet nem szükséges. Kísérőd vagy barátod számára kérjük, válaszd a megfelelő normál kategóriájú jegyet.`
-          });
-        }
-      }
-    }
-
-    const today = new Date();
-    const purchaseDate = today.toISOString();
-    
-    // Calculate expiration date (30 days validity for all)
-    const expires = new Date();
-    expires.setDate(today.getDate() + 30);
-    const expiresDate = expires.toISOString().split('T')[0];
-
-    const sessions = conf.sessions;
-
-    const qrUuid = generateUUID();
-
-    const result = await dbRun(
-      'INSERT INTO tickets (user_id, ticket_type, purchase_date, expires_date, sessions_remaining, qr_code_uuid) VALUES (?, ?, ?, ?, ?, ?)',
-      [req.user.id, ticketType, purchaseDate, expiresDate, sessions, qrUuid]
-    );
-
-    const ticketId = result.lastID;
-    const ticketObj = {
-      id: ticketId,
-      ticket_type: ticketType,
-      purchase_date: purchaseDate,
-      expires_date: expiresDate,
-      sessions_remaining: sessions,
-      qr_code_uuid: qrUuid
-    };
-
-    const protocol = req.headers['x-forwarded-proto'] || 'http';
-    const host = req.headers.host;
-    const domain = `${protocol}://${host}`;
-
-    // Send confirmation email with PDF attached synchronously
-    const climber = await dbGet('SELECT * FROM users WHERE id = ?', [req.user.id]);
-    if (climber) {
-      await sendTicketConfirmationEmail(ticketObj, climber, domain);
-    }
-
-
-    res.status(201).json({
-      message: 'Sikeres jegyvásárlás!',
-      ticketId: result.lastID,
-      qr_code_uuid: qrUuid
-    });
-  } catch (error) {
-    res.status(500).json({ error: 'Hiba a vásárlás során: ' + error.message });
-  }
-});
 
 // Human-readable ticket code (HS-000123) used for customer references & withdrawal
 function formatTicketCode(id) {
@@ -3302,7 +3165,7 @@ async function sendBookingConfirmationEmail(climber, info, domain) {
  
  // Generate e-invoice using Számlázz.hu Számla Agent XML API
  async function createSzamlazzInvoice(payment, climber) {
-  const SZAMLAZZ_KEY = process.env.SZAMLAZZ_KEY;
+  const SZAMLAZZ_KEY = cleanEnvValue(process.env.SZAMLAZZ_KEY);
   if (!SZAMLAZZ_KEY) {
     console.log('[SZAMLAZZ] Agent key (SZAMLAZZ_KEY) not configured. Skipping invoice generation.');
     return null;
@@ -3452,7 +3315,7 @@ ${tetelekXml}
 
  // Generate refund invoice (stornó or corrective) using Számlázz.hu
  async function createSzamlazzRefundInvoice(payment, originalInvoiceNumber, climber, refundAmount, isFullStorno) {
-   const SZAMLAZZ_KEY = process.env.SZAMLAZZ_KEY;
+   const SZAMLAZZ_KEY = cleanEnvValue(process.env.SZAMLAZZ_KEY);
    if (!SZAMLAZZ_KEY) {
      console.log('[SZAMLAZZ] Agent key (SZAMLAZZ_KEY) not configured. Skipping refund invoice generation.');
      return null;
