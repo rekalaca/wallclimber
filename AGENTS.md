@@ -13,6 +13,10 @@ git push client main
 
 Ha a `client` remote-ra elmarad a push, a Vercel nem fogja látni a legfrissebb módosításokat és nem indul el az éles frissítés!
 
-## Regisztráció és Éles Fizetés Státusza
-- A regisztráció a `public/auth.html` fájlban **nyitott / éles** (`#register-form-fields` aktív).
-- Az online fizetés (Barion Production + élő `BP-V7RfJG7RCL-EE` Barion Pixel) és az e-számlázás (Számlázz.hu Számla Agent) éles környezeti változókra van kötve a Vercel-en (`https://klub.hawkstone.hu`).
+## Emlékeztető: Regisztráció Visszaállítása (Januári Nyitás / Értékesítés Indulásakor)
+A regisztráció jelenleg ideiglenesen le van zárva a `public/auth.html` fájlban a januári nyitásig:
+- A `<form id="register-form">` elemen belül a `#register-coming-soon` blokk jeleníti meg a **„Hamarosan nyitunk!”** feliratot.
+- Az eredeti regisztrációs űrlap mezői érintetlenül a `#register-form-fields` (`style="display: none;"`) konténerben vannak elrejtve.
+- A `handleRegister(e)` függvény elején van egy korai visszatérés (`return`), ha a `#register-coming-soon` látható.
+- **Visszaállítás lépései januári nyitáskor:** a `public/auth.html`-ben a `#register-coming-soon` blokkot el kell távolítani (vagy `display: none`-ra állítani), a `#register-form-fields`-ről pedig le kell venni a `style="display: none;"`-t. (Megjegyzés: ha a Barion bírálathoz addig kérnék a nyitott űrlapot, ugyanezzel nyitható.)
+- **Éles fizetés és számlázás:** A Barion Production (`BP-V7RfJG7RCL-EE` Pixel, hivatalos SVG logósávok, MNB-szám, éles POSKey) és a Hovi-Tech Kft. éles Számlázz.hu Agent kulcsa már be van állítva (`https://klub.hawkstone.hu`).
